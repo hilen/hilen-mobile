@@ -236,7 +236,7 @@ final class SystemInput: XCTestCase {
             if !done {
                 // A read of the frame of an element that is not there ends the
                 // whole test, and with it the helper.
-                let place = keyboard.exists ? "it is at \(keyboard.frame)" : "there is none"
+                let place = frameIfThere(keyboard).map { "it is at \($0)" } ?? "there is none"
                 throw Failure(
                     description: "the keyboard is not \(up ? "up" : "down") after 10 s, \(place) on a screen of \(springboard.frame)"
                 )
@@ -388,13 +388,22 @@ final class SystemInput: XCTestCase {
         text.replacingOccurrences(of: "\\", with: "\\\\").replacingOccurrences(of: "\n", with: "\\n")
     }
 
+    /// The frame of an element, none when it is not there. `exists` and then
+    /// `frame` are 2 queries, and an element that left between them ends the
+    /// whole test, and with it the helper. A keyboard that slides away did
+    /// that on 2026-12-01. A snapshot is 1 query and only throws.
+    private func frameIfThere(_ element: XCUIElement) -> CGRect? {
+        (try? element.snapshot())?.frame
+    }
+
     /// A keyboard that went down can stay in the tree below the screen, it
     /// counts as down then, seen on 2026-11-07.
     private func waitUntilDown(_ keyboard: XCUIElement, timeout: TimeInterval) -> Bool {
         let screen = springboard.frame
         let end = Date().addingTimeInterval(timeout)
         while Date() < end {
-            if !keyboard.exists || keyboard.frame.minY >= screen.maxY {
+            guard let frame = frameIfThere(keyboard) else { return true }
+            if frame.minY >= screen.maxY {
                 return true
             }
             Thread.sleep(forTimeInterval: 0.1)

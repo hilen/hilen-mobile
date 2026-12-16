@@ -1,4 +1,4 @@
-//! The `[widget]` table of `hilen.toml`, a WidgetKit extension next to the
+//! The `[widget]` table of `te.toml`, a WidgetKit extension next to the
 //! app on iOS, for home screen widgets and Live Activities:
 //!
 //! ```toml
@@ -111,13 +111,13 @@ impl WidgetOptions {
         let Some(table) = project_info.get("widget") else {
             return Ok(None);
         };
-        let table: Table = table.clone().try_into().context("[widget] table in hilen.toml")?;
+        let table: Table = table.clone().try_into().context("[widget] table in te.toml")?;
         let minimum = table.minimum.unwrap_or_else(|| "17.0".to_string());
         ensure!(
             minimum
                 .split('.')
                 .all(|part| !part.is_empty() && part.chars().all(|c| c.is_ascii_digit())),
-            "minimum of [widget] in hilen.toml is no iOS version, write it like 17.2"
+            "minimum of [widget] in te.toml is no iOS version, write it like 17.2"
         );
         for folder in [Some(&table.extension), table.app.as_ref(), table.shared.as_ref()]
             .into_iter()
@@ -125,7 +125,7 @@ impl WidgetOptions {
         {
             ensure!(
                 !folder.is_empty() && !Path::new(folder).is_absolute() && !folder.contains(".."),
-                "{folder:?} in [widget] of hilen.toml must be a folder inside the app, like \
+                "{folder:?} in [widget] of te.toml must be a folder inside the app, like \
                  mobile-src/widget"
             );
         }
@@ -148,7 +148,7 @@ impl WidgetOptions {
         };
         ensure!(
             !files.extension.is_empty(),
-            "{} of [widget] in hilen.toml has no Swift file, the extension would be empty",
+            "{} of [widget] in te.toml has no Swift file, the extension would be empty",
             self.extension
         );
         Ok(files)
@@ -267,7 +267,7 @@ fn main_m(text: &str) -> Result<String> {
 fn swift_files(folder: &str) -> Result<Vec<String>> {
     let mut files = Vec::new();
     collect(Path::new(folder), &mut files)
-        .with_context(|| format!("{folder} of [widget] in hilen.toml cannot be read"))?;
+        .with_context(|| format!("{folder} of [widget] in te.toml cannot be read"))?;
     let mut files: Vec<String> = files
         .into_iter()
         .map(|path| {
@@ -297,7 +297,7 @@ fn change(path: &Path, edit: impl Fn(&str) -> Result<String>) -> Result<()> {
     let text = read_to_string(path).with_context(|| format!("{} not found", path.display()))?;
     let changed = edit(&text).with_context(|| path.display().to_string())?;
     write(path, changed)?;
-    println!("Applied the [widget] table of hilen.toml to {}", path.display());
+    println!("Applied the [widget] table of te.toml to {}", path.display());
     Ok(())
 }
 

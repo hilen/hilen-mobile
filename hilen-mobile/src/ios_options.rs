@@ -1,4 +1,4 @@
-//! The `[ios]` table of `hilen.toml`, the settings of the generated iOS
+//! The `[ios]` table of `te.toml`, the settings of the generated iOS
 //! project:
 //!
 //! ```toml
@@ -81,16 +81,16 @@ impl IosOptions {
         let Some(table) = project_info.get("ios") else {
             return Ok(Self::default());
         };
-        let options: Self = table.clone().try_into().context("[ios] table in hilen.toml")?;
+        let options: Self = table.clone().try_into().context("[ios] table in te.toml")?;
         if let Some(orientations) = &options.iphone_orientations {
             ensure!(
                 !orientations.is_empty(),
-                "iphone_orientations in hilen.toml names no orientation"
+                "iphone_orientations in te.toml names no orientation"
             );
             for (index, orientation) in orientations.iter().enumerate() {
                 ensure!(
                     !orientations[..index].contains(orientation),
-                    "iphone_orientations in hilen.toml names {orientation:?} twice"
+                    "iphone_orientations in te.toml names {orientation:?} twice"
                 );
             }
         }
@@ -113,7 +113,7 @@ impl IosOptions {
             let text = read_to_string(&path).with_context(|| format!("{} not found", path.display()))?;
             if let Some(changed) = change(self, &text).with_context(|| path.display().to_string())? {
                 write(&path, changed)?;
-                println!("Applied the [ios] settings of hilen.toml to {}", path.display());
+                println!("Applied the [ios] settings of te.toml to {}", path.display());
             }
         }
         Ok(())

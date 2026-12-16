@@ -20,7 +20,7 @@ class MainActivity : GameActivity() {
     }
 
     // A link while the app runs comes here, the activity is singleTask
-    // when hilen.toml has a [links] table. The engine reads the intent of
+    // when te.toml has a [links] table. The engine reads the intent of
     // the activity when the app comes to the front.
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)

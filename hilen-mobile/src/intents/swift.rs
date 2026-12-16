@@ -12,7 +12,7 @@ use super::{Intent, IntentOptions, Kind, Parameter, Piece, pieces};
 
 /// The bridging header of the app target, the C functions of
 /// `hilen/src/intents/ios.rs`.
-pub const HEADER: &str = r#"// Made by hilen-mobile from the [[intent]] tables of hilen.toml.
+pub const HEADER: &str = r#"// Made by hilen-mobile from the [[intent]] tables of te.toml.
 // The C functions of the intents feature of hilen, for HilenIntents.swift.
 
 #include <stdbool.h>
@@ -25,7 +25,7 @@ void hilen_intent_free(char *text);
 "#;
 
 /// The part that is the same in every app.
-const BRIDGE: &str = r#"// Made by hilen-mobile from the [[intent]] tables of hilen.toml.
+const BRIDGE: &str = r#"// Made by hilen-mobile from the [[intent]] tables of te.toml.
 
 import AppIntents
 import Foundation

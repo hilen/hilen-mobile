@@ -1,4 +1,4 @@
-//! The `[links]` table of `hilen.toml`, the links that open the app:
+//! The `[links]` table of `te.toml`, the links that open the app:
 //!
 //! ```toml
 //! [links]
@@ -51,19 +51,19 @@ impl LinkOptions {
         let Some(table) = project_info.get("links") else {
             return Ok(None);
         };
-        let table: Table = table.clone().try_into().context("[links] table in hilen.toml")?;
+        let table: Table = table.clone().try_into().context("[links] table in te.toml")?;
         let scheme = table.scheme.unwrap_or_else(|| project_name.to_lowercase().replace('_', "-"));
         let mut chars = scheme.chars();
         ensure!(
             chars.next().is_some_and(|c| c.is_ascii_lowercase())
                 && chars
                     .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || matches!(c, '+' | '-' | '.')),
-            "the link scheme {scheme:?} in hilen.toml must start with a small letter and have only small \
+            "the link scheme {scheme:?} in te.toml must start with a small letter and have only small \
              letters, digits, +, - and ."
         );
         ensure!(
             !matches!(scheme.as_str(), "http" | "https" | "file"),
-            "the link scheme {scheme:?} in hilen.toml belongs to the system"
+            "the link scheme {scheme:?} in te.toml belongs to the system"
         );
         for domain in &table.domains {
             let host = domain.strip_prefix("*.").unwrap_or(domain);
@@ -72,7 +72,7 @@ impl LinkOptions {
                     && host
                         .chars()
                         .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || matches!(c, '.' | '-')),
-                "{domain:?} in domains of [links] in hilen.toml is no domain, write it like \
+                "{domain:?} in domains of [links] in te.toml is no domain, write it like \
                  shopping.vladas.xyz, with no https:// and no path"
             );
         }
@@ -176,7 +176,7 @@ fn change(path: &Path, edit: impl Fn(&str) -> Result<String>) -> Result<()> {
     let text = read_to_string(path).with_context(|| format!("{} not found", path.display()))?;
     let changed = edit(&text).with_context(|| path.display().to_string())?;
     write(path, changed)?;
-    println!("Applied the [links] table of hilen.toml to {}", path.display());
+    println!("Applied the [links] table of te.toml to {}", path.display());
     Ok(())
 }
 

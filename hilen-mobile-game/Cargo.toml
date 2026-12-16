@@ -9,5 +9,5 @@ crate-type = ["rlib", "staticlib"]
 name = "hilen_mobile_game"
 
 [dependencies]
-hilen = { git = "https://github.com/hilen/hilen.git", rev = "98b51311" }
-#hilen = { path = "../../hilen/hilen" }
+hilen = { git = "https://github.com/hilen/test-engine", rev = "df189a43d7018ea0095f0145006ea81ee34974c7" }
+#hilen = { path = "../../test-engine/hilen" }

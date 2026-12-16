@@ -1,4 +1,4 @@
-//! The `[[intent]]` tables of `hilen.toml`, App Intents on iOS that Siri, the
+//! The `[[intent]]` tables of `te.toml`, App Intents on iOS that Siri, the
 //! Shortcuts app and Spotlight run, each one calling a Rust handler of the
 //! app through the `intents` feature of hilen:
 //!
@@ -147,11 +147,11 @@ impl IntentOptions {
         let Some(tables) = project_info.get("intent") else {
             return Ok(None);
         };
-        let intents: Vec<Intent> = tables.clone().try_into().context("[[intent]] tables in hilen.toml")?;
-        ensure!(!intents.is_empty(), "[[intent]] in hilen.toml has no intent");
+        let intents: Vec<Intent> = tables.clone().try_into().context("[[intent]] tables in te.toml")?;
+        ensure!(!intents.is_empty(), "[[intent]] in te.toml has no intent");
         ensure!(
             intents.len() <= MAX_SHORTCUTS,
-            "hilen.toml has {} [[intent]] tables, Apple takes at most {MAX_SHORTCUTS} from 1 app",
+            "te.toml has {} [[intent]] tables, Apple takes at most {MAX_SHORTCUTS} from 1 app",
             intents.len()
         );
         let mut names = HashSet::new();
@@ -159,7 +159,7 @@ impl IntentOptions {
             intent.check()?;
             ensure!(
                 names.insert(intent.type_name()),
-                "2 [[intent]] tables in hilen.toml have the name {}",
+                "2 [[intent]] tables in te.toml have the name {}",
                 intent.name
             );
         }
@@ -181,7 +181,7 @@ impl IntentOptions {
             if let Some(same) = same {
                 ensure!(
                     same.kind == parameter.kind,
-                    "parameter {} of [[intent]] in hilen.toml is a text in 1 intent and a choice in another",
+                    "parameter {} of [[intent]] in te.toml is a text in 1 intent and a choice in another",
                     parameter.name
                 );
             }
@@ -205,7 +205,7 @@ impl IntentOptions {
             project::add(&text, camel, bundle).with_context(|| path.display().to_string())?,
         )?;
         println!(
-            "Applied {} [[intent]] tables of hilen.toml to {}",
+            "Applied {} [[intent]] tables of te.toml to {}",
             self.intents.len(),
             app_dir.display()
         );
@@ -222,7 +222,7 @@ impl Intent {
         check_name(&self.name, "an [[intent]]")?;
         ensure!(
             !self.title.trim().is_empty(),
-            "[[intent]] {} in hilen.toml has no title",
+            "[[intent]] {} in te.toml has no title",
             self.name
         );
         let mut names = HashSet::new();
@@ -233,20 +233,20 @@ impl Intent {
             )?;
             ensure!(
                 names.insert(&parameter.name),
-                "[[intent]] {} in hilen.toml has 2 parameters named {}",
+                "[[intent]] {} in te.toml has 2 parameters named {}",
                 self.name,
                 parameter.name
             );
             ensure!(
                 !parameter.title.trim().is_empty(),
-                "parameter {} of [[intent]] {} in hilen.toml has no title",
+                "parameter {} of [[intent]] {} in te.toml has no title",
                 parameter.name,
                 self.name
             );
         }
         ensure!(
             !self.phrases.is_empty(),
-            "[[intent]] {} in hilen.toml has no phrases, Siri would not know it",
+            "[[intent]] {} in te.toml has no phrases, Siri would not know it",
             self.name
         );
         for phrase in &self.phrases {
@@ -300,11 +300,11 @@ fn check_name(name: &str, what: &str) -> Result<()> {
     ensure!(
         chars.next().is_some_and(|c| c.is_ascii_lowercase())
             && chars.all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '_'),
-        "{what} in hilen.toml is named {name:?}, a name is lower case letters, digits and _, like add_item"
+        "{what} in te.toml is named {name:?}, a name is lower case letters, digits and _, like add_item"
     );
     ensure!(
         !SWIFT_WORDS.contains(&name),
-        "{what} in hilen.toml is named {name:?}, a word Swift keeps for itself"
+        "{what} in te.toml is named {name:?}, a word Swift keeps for itself"
     );
     Ok(())
 }

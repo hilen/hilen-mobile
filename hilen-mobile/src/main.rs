@@ -145,14 +145,14 @@ struct Args {
 fn main() -> Result<()> {
     let args = Args::from_args();
 
-    let project_info = read_to_string("hilen.toml")
-        .or_else(|_| bail!("Please put \'hilen.toml' file with project info at the project root."))?;
+    let project_info = read_to_string("te.toml")
+        .or_else(|_| bail!("Please put \'te.toml' file with project info at the project root."))?;
 
     let project_info: Value = project_info.parse()?;
 
     let project_name = project_info["project_name"]
         .as_str()
-        .ok_or(anyhow!("project_name not found in hilen.toml"))?;
+        .ok_or(anyhow!("project_name not found in te.toml"))?;
 
     // Read before the old project is deleted, a wrong setting must not cost it.
     let ios_options = IosOptions::read(&project_info)?;

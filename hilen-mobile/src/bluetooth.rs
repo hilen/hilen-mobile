@@ -1,4 +1,4 @@
-//! The `[bluetooth]` table of `hilen.toml`, for an app on the `bluetooth`
+//! The `[bluetooth]` table of `te.toml`, for an app on the `bluetooth`
 //! feature of hilen:
 //!
 //! ```toml
@@ -57,10 +57,10 @@ impl BluetoothOptions {
         let Some(table) = project_info.get("bluetooth") else {
             return Ok(None);
         };
-        let table: Table = table.clone().try_into().context("[bluetooth] table in hilen.toml")?;
+        let table: Table = table.clone().try_into().context("[bluetooth] table in te.toml")?;
         ensure!(
             !table.usage.trim().is_empty(),
-            "usage of [bluetooth] in hilen.toml is empty, iOS shows it when it asks the user for Bluetooth"
+            "usage of [bluetooth] in te.toml is empty, iOS shows it when it asks the user for Bluetooth"
         );
         Ok(Some(Self { usage: table.usage }))
     }
@@ -99,7 +99,7 @@ fn change(path: &Path, edit: impl Fn(&str) -> Result<String>) -> Result<()> {
     let changed = edit(&text).with_context(|| path.display().to_string())?;
     write(path, changed)?;
     println!(
-        "Applied the [bluetooth] table of hilen.toml to {}",
+        "Applied the [bluetooth] table of te.toml to {}",
         path.display()
     );
     Ok(())

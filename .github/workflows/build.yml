@@ -6,27 +6,29 @@ on:
   pull_request:
     branches: [ main ]
 
+# This repo is public, so every job runs on a machine of GitHub. The home
+# runners take no job of a public repo.
+permissions:
+  contents: read
+
 env:
   CARGO_TERM_COLOR: always
 
 jobs:
 
   build:
-    strategy:
-      fail-fast: false
-      matrix:
-        target: [
-          { runner: tc }
-        ]
-    runs-on: [self-hosted, "${{ matrix.target.runner }}"]
+    runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
-          token: ${{secrets.GITHUB_TOKEN}}
           submodules: recursive
 
-      - name: Add the NixOS tool folders to PATH
-        run: echo "/run/current-system/sw/bin" >> "$GITHUB_PATH"
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake pkg-config libssl-dev xorg-dev libxcb1-dev \
+            libasound2-dev libdbus-1-dev libudev-dev libxkbcommon-dev libwayland-dev \
+            libgl1-mesa-dev libvulkan-dev
 
       - name: Build
         run: cargo build

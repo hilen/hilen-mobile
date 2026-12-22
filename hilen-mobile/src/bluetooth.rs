@@ -98,10 +98,7 @@ fn change(path: &Path, edit: impl Fn(&str) -> Result<String>) -> Result<()> {
     let text = read_to_string(path).with_context(|| format!("{} not found", path.display()))?;
     let changed = edit(&text).with_context(|| path.display().to_string())?;
     write(path, changed)?;
-    println!(
-        "Applied the [bluetooth] table of te.toml to {}",
-        path.display()
-    );
+    println!("Applied the [bluetooth] table of te.toml to {}", path.display());
     Ok(())
 }
 

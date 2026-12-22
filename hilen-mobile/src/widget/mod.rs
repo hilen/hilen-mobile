@@ -125,8 +125,7 @@ impl WidgetOptions {
         {
             ensure!(
                 !folder.is_empty() && !Path::new(folder).is_absolute() && !folder.contains(".."),
-                "{folder:?} in [widget] of te.toml must be a folder inside the app, like \
-                 mobile-src/widget"
+                "{folder:?} in [widget] of te.toml must be a folder inside the app, like mobile-src/widget"
             );
         }
         Ok(Some(Self {

@@ -4,6 +4,7 @@ mod bluetooth;
 mod intents;
 mod ios_options;
 mod links;
+mod scenes;
 mod widget;
 
 use std::{
@@ -189,6 +190,7 @@ fn main() -> Result<()> {
     copy_dir(&names, &template_path, dest)?;
 
     ios_options.apply(&dest.join("iOS").join(&names.camel), &names.camel)?;
+    scenes::apply(&dest.join("iOS").join(&names.camel))?;
 
     if let Some(links) = &link_options {
         links.apply_ios(&dest.join("iOS").join(&names.camel), &names.camel)?;

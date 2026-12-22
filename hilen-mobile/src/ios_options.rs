@@ -160,13 +160,13 @@ impl IosOptions {
     }
 }
 
-fn parse(text: &str) -> Result<Dictionary> {
+pub(crate) fn parse(text: &str) -> Result<Dictionary> {
     Plist::from_reader_xml(text.as_bytes())?
         .into_dictionary()
         .context("the plist is not a dictionary")
 }
 
-fn print(dict: Dictionary) -> Result<String> {
+pub(crate) fn print(dict: Dictionary) -> Result<String> {
     let mut xml = Vec::new();
     Plist::Dictionary(dict).to_writer_xml(&mut xml)?;
     Ok(String::from_utf8(xml)?)
